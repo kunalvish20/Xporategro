@@ -1,17 +1,18 @@
 import React from 'react';
+import {GrowthBackground} from './GrowthBackground.jsx';
 
 export function PageHero({label, title, description, primary = 'Start a project', primaryHref = '/contact', secondary, secondaryHref}) {
-  return <section className="page-hero" aria-labelledby="page-title">
-    <div className="page-hero-grid" aria-hidden="true"/>
-    <div className="wrap page-hero-inner">
-      <div className="page-hero-copy">
-        <div className="eyebrow"><span className="index-dot"/> {label}</div>
-        <h1 id="page-title">{title}</h1>
-        <p>{description}</p>
-        <div className="page-hero-actions"><a className="btn btn-dark" href={primaryHref}>{primary}</a>{secondary && <a className="btn btn-outline" href={secondaryHref}>{secondary}</a>}</div>
-      </div>
-      <div className="page-hero-art" aria-hidden="true"><div className="hero-art-orbit orbit-one"/><div className="hero-art-orbit orbit-two"/><div className="hero-art-center">x<span>g.</span></div><span className="hero-art-label label-one">STRATEGY</span><span className="hero-art-label label-two">DESIGN</span><span className="hero-art-label label-three">GROWTH</span></div>
-    </div>
+  return <section className="hero page-hero" aria-labelledby="page-title">
+    <div className="mesh" aria-hidden="true"/>
+    <GrowthBackground/>
+    <div className="hero-inner wrap page-hero-inner"><div className="hero-copy page-hero-copy">
+      <div className="eyebrow hero-eyebrow"><span className="status-dot"/> {label}</div>
+      <h1 id="page-title">{title}</h1>
+      <p>{description}</p>
+      <div className="hero-actions page-hero-actions"><a className="btn btn-dark" href={primaryHref}>{primary}</a>{secondary && <a className="btn btn-outline" href={secondaryHref}>{secondary}</a>}</div>
+      <div className="hero-note"><span className="small-star" aria-hidden="true">✳</span> Strategy. Design. Technology. All working together.</div>
+    </div></div>
+    <div className="wrap page-hero-bottom"><span>XPORATE GROWTH</span><span>{label}</span></div>
   </section>;
 }
 
@@ -26,7 +27,7 @@ export function Audience({compact = false}) {
   return <section className={`audience-section section${compact ? ' audience-compact' : ''}`} aria-labelledby="audience-title">
     <div className="wrap"><div className="section-head reveal"><div><div className="eyebrow"><span className="index-dot"/> WHO WE WORK WITH</div><h2 id="audience-title">Built for the <span className="muted">next step.</span></h2></div><p>Every business is different. The best work starts by understanding where you are and what needs to happen next.</p></div>
       <div className="audience-grid">{audiences.map(([number, name, copy]) => <article className="audience-card reveal" key={number}><span>{number}</span><h3>{name}</h3><p>{copy}</p></article>)}</div>
-      <a className="text-link audience-link" href="/clients">Explore who we work with</a>
+      {compact && <a className="text-link audience-link" href="/clients">Explore who we work with</a>}
     </div>
   </section>;
 }

@@ -23,6 +23,9 @@ try {
     const html = renderToString(React.createElement(App));
     assert.ok(html.includes(heading), `${pathname} did not render its heading`);
     assert.ok(html.includes('href="/contact"'), `${pathname} lost its contact navigation`);
+    assert.ok(html.includes('class="footer"'), `${pathname} lost the shared footer`);
+    if (pathname !== '/') assert.ok(html.includes('class="hero page-hero"'), `${pathname} lost the shared hero layout`);
+    if (pathname === '/contact') assert.ok(html.indexOf('What to share.') < html.indexOf('id="contact"'), 'Contact form should follow the guide');
     console.log(`✓ ${pathname}`);
   }
 } finally {
